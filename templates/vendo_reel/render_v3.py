@@ -133,8 +133,8 @@ def headline(ctx, t, lines, t_in, t_out, size, accent, top=330):
         p = eo(seg(t, t_in + 0.09*i, t_in + 0.09*i + 0.7))
         q = eio(seg(t, t_out + 0.05*i, t_out + 0.05*i + 0.45))
         base = top + (i + 1) * lh
-        ctx.save(); ctx.rectangle(0, base - size * 1.02, W, lh + 4); ctx.clip()
-        y = base + (1 - p) * lh - q * lh
+        ctx.save(); ctx.rectangle(0, base - size * 1.02, W, lh + 4 + size * 0.17); ctx.clip()
+        y = base + (1 - p) * lh * 1.2 - q * lh * 1.25
         font(ctx, *HEAD[:1], size, True)
         tw = ctx.text_extents(ln).x_advance; x = W/2 - tw/2
         if accent and accent in ln:
